@@ -1,0 +1,65 @@
+{
+  "app": {
+    "name": "CER TO USER SUITE",
+    "defaultLocale": "it-IT",
+    "theme": "dark-green"
+  },
+  "tenancy": {
+    "defaultTenantType": "cer",
+    "roles": [
+      "superadmin",
+      "admin",
+      "partner",
+      "producer",
+      "prosumer",
+      "consumer",
+      "investor"
+    ]
+  },
+  "modules": {
+    "crm": {
+      "path": "modules/crm",
+      "functions": ["crm-create", "crm-list"]
+    },
+    "cer": {
+      "path": "modules/cer",
+      "functions": ["cer-create", "cer-health"]
+    },
+    "cec": {
+      "path": "modules/cec",
+      "functions": ["cec-create"]
+    },
+    "patrimoni": {
+      "path": "modules/patrimoni",
+      "functions": ["patrimoni-create", "patrimoni-report"]
+    },
+    "plants": {
+      "path": "modules/plants",
+      "functions": ["plants-register"]
+    },
+    "contracts": {
+      "path": "modules/contracts",
+      "functions": ["contracts-generate"]
+    },
+    "docs": {
+      "path": "modules/docs",
+      "functions": ["docs-generate", "docs-template"]
+    },
+    "simulator": {
+      "path": "modules/simulator",
+      "functions": ["simulator-run"]
+    },
+    "ristru": {
+      "path": "modules/ristru",
+      "functions": ["ristru-workflow"]
+    },
+    "ct3": {
+      "path": "modules/ct3",
+      "functions": ["ct3-incentives"]
+    },
+    "franchising": {
+      "path": "modules/franchising",
+      "functions": ["franchising-license"]
+    }
+  }
+}
