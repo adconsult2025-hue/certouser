@@ -1,16 +1,112 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="it">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>CER to USER — Suite</title>
-  </head>
-  <body>
-    <div id="root"></div>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CER TO USER SUITE</title>
+  <link rel="stylesheet" href="assets/css/base.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="logo">CER TO USER SUITE</div>
+    <nav class="primary-nav" id="primaryNav">
+      <button class="nav-item" data-section="overview">Overview</button>
+      <button class="nav-item" data-section="crm">CRM</button>
+      <button class="nav-item" data-section="cer">CER / CEC</button>
+      <button class="nav-item" data-section="patrimoni">Patrimoni</button>
+      <button class="nav-item" data-section="plants">Impianti</button>
+      <button class="nav-item" data-section="contracts">Contratti</button>
+      <button class="nav-item" data-section="docs">Documenti</button>
+      <button class="nav-item" data-section="simulations">Simulazioni</button>
+      <button class="nav-item" data-section="ristru">Ristrutturazioni</button>
+      <button class="nav-item" data-section="franchising">Franchising</button>
+      <button class="nav-item" data-section="admin">SuperAdmin</button>
+    </nav>
+    <div class="user-area">
+      <span id="userRole">Ruolo: ospite</span>
+      <button id="loginToggle">Login</button>
+    </div>
+  </header>
 
-    <!-- Login Netlify Identity -->
-    <script defer src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+  <main id="mainContent">
+    <section id="overview" class="dashboard-section active">
+      <h1>Benvenuto nella piattaforma CER TO USER SUITE</h1>
+      <p>Seleziona un modulo per visualizzare le funzionalità. Questa dashboard è multi-tenant e consente di gestire cabina primaria, partner e clienti con livelli di permesso distinti.</p>
+      <div class="grid">
+        <a href="#" class="card" data-section="crm">CRM &amp; Lead Management</a>
+        <a href="#" class="card" data-section="cer">Gestione CER/CEC</a>
+        <a href="#" class="card" data-section="patrimoni">Patrimoni Destinati</a>
+        <a href="#" class="card" data-section="plants">Gestione Impianti</a>
+        <a href="#" class="card" data-section="contracts">Contratti e Accordi</a>
+        <a href="#" class="card" data-section="docs">Documenti e Template</a>
+        <a href="#" class="card" data-section="simulations">Simulatore Economico-Finanziario</a>
+        <a href="#" class="card" data-section="ristru">Ristrutturazioni &amp; Conto Termico 3.0</a>
+        <a href="#" class="card" data-section="franchising">Franchising / Licensing</a>
+        <a href="#" class="card" data-section="admin">Dashboard Amministrativa</a>
+      </div>
+    </section>
 
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+    <section id="crm" class="dashboard-section">
+      <h2>CRM &amp; Lead Management</h2>
+      <p>Gestione clienti, lead, partner, affiliati e banche. Modulo esteso in <code>/modules/crm</code>.</p>
+      <ul class="module-links">
+        <li><a href="modules/crm/README.md">Specifiche CRM</a></li>
+      </ul>
+    </section>
+
+    <section id="cer" class="dashboard-section">
+      <h2>Gestione CER / CEC</h2>
+      <p>Monitoraggio configurazioni CER, cluster cabina primaria, membri e riparti energetici. Modulo esteso in <code>/modules/cer</code> e <code>/modules/cec</code>.</p>
+      <div class="section-note">Prevedere riferimenti normativi (D.Lgs. 199/2021, DM 414/2023, ARERA TIAD) come metadati.</div>
+    </section>
+
+    <section id="patrimoni" class="dashboard-section">
+      <h2>Patrimoni Destinati</h2>
+      <p>Gestione patrimoni destinati S.p.A., cabina primaria o cluster impianti, con strumenti per investitori e banca.</p>
+    </section>
+
+    <section id="plants" class="dashboard-section">
+      <h2>Gestione Impianti</h2>
+      <p>Gestione impianti FV e altre tecnologie, monitoraggio produzione e consumi collegati a CER/CEC.</p>
+    </section>
+
+    <section id="contracts" class="dashboard-section">
+      <h2>Contratti e Accordi</h2>
+      <p>Gestione contratti di partecipazione energetica, SPA/patrimoni, licenze marchio, servizi e accordi trader.</p>
+    </section>
+
+    <section id="docs" class="dashboard-section">
+      <h2>Documenti e Template</h2>
+      <p>Gestione template parametrizzati con placeholder (es. {{cer.nome}}, {{cabina.codice}}) e generatore documentale.</p>
+      <div class="section-note">Implementazione in <code>/modules/docs</code>. Le funzioni serverless utilizzano i template per generare documenti in formato JSON.</div>
+    </section>
+
+    <section id="simulations" class="dashboard-section">
+      <h2>Simulatore Economico-Finanziario</h2>
+      <p>Analisi scenario per investitori, bond, token, CER, banca. Logica modulare in <code>/modules/simulator</code>.</p>
+    </section>
+
+    <section id="ristru" class="dashboard-section">
+      <h2>Ristrutturazioni Condominiali &amp; Conto Termico 3.0</h2>
+      <p>Workflow interventi, gestione pratiche CT3 e correlazione con CER/CEC.</p>
+    </section>
+
+    <section id="franchising" class="dashboard-section">
+      <h2>Franchising / Licensing CERtoUSER</h2>
+      <p>Gestione territori esclusivi per cabina primaria, licenze e royalty.</p>
+    </section>
+
+    <section id="admin" class="dashboard-section">
+      <h2>Dashboard SuperAdmin</h2>
+      <p>Gestione multi-tenant, ruoli globali, provisioning partner e monitoraggio salute piattaforma.</p>
+      <div class="section-note">Questo pannello integra API diagnostiche (es. <code>/api/health</code>) e overview tenant.</div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <small>CER TO USER S.p.A. Benefit &mdash; Piattaforma modulare multi-tenant</small>
+  </footer>
+
+  <script src="assets/js/main.js" type="module"></script>
+</body>
 </html>
